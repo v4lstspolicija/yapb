@@ -51,6 +51,10 @@ else()
 endif()
 
 set(_PROC "${CMAKE_SYSTEM_PROCESSOR}")
+# a Mac build for one other CPU (an Intel build on Apple Silicon): the CPU being built for
+if(APPLE AND CMAKE_OSX_ARCHITECTURES MATCHES "^[^;]+$")
+  set(_PROC "${CMAKE_OSX_ARCHITECTURES}")
+endif()
 if(_PROC MATCHES "^(arm64|ARM64)$")
   set(_PROC "aarch64")
 endif()
